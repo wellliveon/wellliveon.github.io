@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stella Rose Sanchez | Executive Chef & Dual-Venture Founder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0d0b0a;
+      --bg-espresso: #171311;
+      --glass-bg: rgba(255, 248, 240, 0.04);
+      --glass-border: rgba(255, 248, 240, 0.11);
+      --glass-hover: rgba(255, 248, 240, 0.08);
+      --terracotta: #d95d39;
+      --terracotta-glow: rgba(217, 93, 57, 0.35);
+      --agave-gold: #e5a93c;
+      --agave-glow: rgba(229, 169, 60, 0.25);
+      --text-primary: #f7f3ee;
+      --text-secondary: #b5aba2;
+      --text-muted: #7a7067;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Glowing Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.45;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, var(--terracotta), transparent 70%);
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--agave-gold), transparent 70%);
+      bottom: 10%;
+      right: -150px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 60px) scale(1.12); }
+    }
+
+    /* Typography */
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Glassmorphism Utility */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  background 0.35s ease;
+    }
+
+    .glass:hover {
+      background: var(--glass-hover);
+      border-color: rgba(229, 169, 60, 0.35);
+      transform: translateY(-4px);
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.1rem 0;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(13, 11, 10, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--agave-gold);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--agave-gold);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta), #b84221);
+      color: #fff;
+      box-shadow: 0 10px 25px var(--terracotta-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(217, 93, 57, 0.55);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--agave-gold);
+      color: var(--agave-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 0 4rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      color: var(--agave-gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.85rem, 7vw, 5.25rem);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--agave-gold);
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin-bottom: 2.25rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      padding: 1.25rem 1.5rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--glass-border);
+    }
+
+    .metric-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--agave-gold);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 5.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      color: var(--terracotta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.12;
+    }
+
+    /* North Star Feature */
+    .north-star {
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(229, 169, 60, 0.28);
+      background: linear-gradient(145deg, rgba(217, 93, 57, 0.08), rgba(23, 19, 17, 0.75));
+    }
+
+    .north-star-badge {
+      display: inline-block;
+      background: var(--agave-gold);
+      color: #120e0b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .north-star h3 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .north-star p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 780px;
+      margin-bottom: 1.75rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .pill {
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+
+    /* Interactive Culinary & Ops Showcase Grid */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--agave-gold);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Dynamic Skill Cloud */
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .skill-node {
+      padding: 0.75rem 1.35rem;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .skill-node.tier-1 {
+      font-size: 1.15rem;
+      border-color: rgba(229, 169, 60, 0.35);
+      color: var(--agave-gold);
+    }
+
+    .skill-node.tier-2 {
+      font-size: 0.98rem;
+    }
+
+    .skill-node:hover, .skill-node.selected {
+      background: rgba(217, 93, 57, 0.2);
+      border-color: var(--terracotta);
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    .skill-detail-box {
+      margin-top: 1.5rem;
+      padding: 1.35rem 1.75rem;
+      border-left: 3px solid var(--agave-gold);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 14px 14px 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Dual Venture Experience */
+    .ventures-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .ventures-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .venture-card {
+      padding: 2.25rem;
+    }
+
+    .venture-role {
+      font-size: 0.85rem;
+      color: var(--terracotta);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .venture-card h3 {
+      font-size: 1.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .venture-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .venture-list li {
+      position: relative;
+      padding-left: 1.35rem;
+    }
+
+    .venture-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--agave-gold);
+      font-size: 0.8rem;
+    }
+
+    /* Contact / Booking Modal & CTA Section */
+    .cta-box {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(180deg, rgba(255, 248, 240, 0.05), rgba(217, 93, 57, 0.1));
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      padding: 2.25rem;
+      background: #161210;
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      border-radius: 22px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--agave-gold);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Navigation -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">Stella Rose <span>Sanchez</span></a>
+      <nav class="nav-links">
+        <a href="#north-star">Signature Concept</a>
+        <a href="#menu-craft">Culinary Craft</a>
+        <a href="#skills">Mastery</a>
+        <a href="#ventures">Businesses</a>
+      </nav>
+      <button class="btn btn-primary" onclick="openModal('General Inquiry')">Inquire / Book</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Executive Chef &amp; Dual-Venture Founder</span>
+        <h1>Heritage Mexican Craft.<br><em>Zero-Waste</em> Improvisation.<br>Relentless Execution.</h1>
+        <p class="hero-sub">
+          I’m <strong>Stella Rose Sanchez</strong>—a "mystery basket" culinary creator rooted in traditional Mexican cuisine, and the founder behind a full-service Mexican catering brand and a commercial &amp; residential cleaning enterprise.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openModal('Catering & Private Dining')">Book Catering / Tasting</button>
+          <a href="#ventures" class="btn btn-outline">Explore My Businesses</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <div class="metric-val">100%</div>
+            <div class="metric-label">Scratch-Made Masa, Broths &amp; Salsas</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">2 Ventures</div>
+            <div class="metric-label">Owned &amp; Scaled (Catering + Cleaning Ops)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Mystery Basket</div>
+            <div class="metric-label">On-the-Fly Menu Architecture</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- North Star Milestone -->
+  <section id="north-star">
+    <div class="container">
+      <div class="glass north-star reveal">
+        <span class="north-star-badge">★ The North Star Milestone</span>
+        <h3>The Zero-Waste "Mystery Basket" Tasting &amp; Dual-Service Launch</h3>
+        <p>
+          Engineered a signature traditional Mexican catering experience built around surprise seasonal market hauls—transforming unscripted ingredients into multi-course heritage menus with near-zero food waste, while simultaneously scaling an independent commercial and residential cleaning company known for white-glove reliability.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Live-Fire &amp; Slow-Braise Technique</span>
+          <span class="pill">Unscripted Menu Engineering</span>
+          <span class="pill">High-Volume Event Logistics</span>
+          <span class="pill">Multi-Business P&amp;L Leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Culinary & Service Showcase -->
+  <section id="menu-craft">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Signature Specialties</span>
+        <h2 class="section-title">From Heirloom Kitchens to Turnkey Operations</h2>
+      </div>
+
+      <div class="filter-tabs reveal">
+        <button class="tab-btn active" data-filter="all">All Capabilities</button>
+        <button class="tab-btn" data-filter="culinary">Traditional Mexican Cuisine</button>
+        <button class="tab-btn" data-filter="improvisation">Mystery Basket</button>
+        <button class="tab-btn" data-filter="operations">Business &amp; Cleaning Ops</button>
+      </div>
+
+      <div class="showcase-grid" id="showcaseGrid">
+        <article class="glass card reveal" data-category="culinary">
+          <div>
+            <div class="card-category">Heritage Technique</div>
+            <h3>Artisanal Tamales &amp; Hand-Pressed Tortillas</h3>
+            <p>Whipped, cloud-light masa steamed in corn husks with rich red and green fillings, paired with fresh heirloom tortillas pressed and blistered to order.</p>
+          </div>
+          <div class="card-footer">
+            <span>Scratch Masa</span>
+            <span>Event &amp; Bulk Catering</span>
+          </div>
+        </article>
+
+        <article class="glass card reveal" data-category="culinary">
+          <div>
+            <div class="card-category">Slow-Simmered Mastery</div>
+            <h3>Traditional Birria &amp; House Menudo</h3>
+            <p>Hours-long braises infused with toasted guajillo, ancho, and árbol chiles, yielding velvety consommé and deeply restorative, authentic weekend menudo.</p>
+          </div>
+          <div class="card-footer">
+            <span>12-Hour Broth Craft</span>
+            <span>Signature Crowd-Pleaser</span>
+          </div>
+        </article>
+
+        <article class="glass card reveal" data-category="culinary">
+          <div>
+            <div class="card-category">Layered Flavor</div>
+            <h3>Regional Enchiladas &amp; Molcajete Salsas</h3>
+            <p>Dipped, griddled, and rolled to order with house-roasted tomatillo, morita, and creamy avocado salsas balanced for heat, acidity, and smoke.</p>
+          </div>
+          <div class="card-footer">
+            <span>Custom Heat Profiles</span>
+            <span>Full-Service Buffets</span>
+          </div>
+        </article>
+
+        <article class="glass card reveal" data-category="improvisation">
+          <div>
+            <div class="card-category">Culinary Agility</div>
+            <h3>"Mystery Basket" Private Pop-Ups</h3>
+            <p>Give me any crate of proteins, produce, and pantry staples—I’ll conceptualize, balance, and plate a cohesive, high-impact Mexican tasting menu on the spot.</p>
+          </div>
+          <div class="card-footer">
+            <span>Zero-Waste Execution</span>
+            <span>Private Chef Experience</span>
+          </div>
+        </article>
+
+        <article class="glass card reveal" data-category="operations">
+          <div>
+            <div class="card-category">Enterprise Service</div>
+            <h3>Commercial &amp; Residential Cleaning Ops</h3>
+            <p>Founder-led sanitation and deep-cleaning service built on strict checklists, eco-conscious protocols, and spotless turnarounds for homes, offices, and event venues.</p>
+          </div>
+          <div class="card-footer">
+            <span>Recurring Contracts</span>
+            <span>100% Satisfaction Standard</span>
+          </div>
+        </article>
+
+        <article class="glass card reveal" data-category="operations">
+          <div>
+            <div class="card-category">End-to-End Hospitality</div>
+            <h3>Event Catering + Venue Reset</h3>
+            <p>A rare dual-business advantage: seamless traditional Mexican catering backed by professional hospitality-grade cleanup and post-event restoration.</p>
+          </div>
+          <div class="card-footer">
+            <span>Turnkey Peace of Mind</span>
+            <span>Dual-Venture Synergy</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Skill Cloud -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Interactive Stack</span>
+        <h2 class="section-title">Core Mastery &amp; Business Superpowers</h2>
+      </div>
+
+      <div class="skill-cloud reveal" id="skillCloud">
+        <div class="skill-node tier-1 selected" data-desc="Scratch-made masa, hand-pressed tortillas, and traditional steaming techniques built for both intimate dinners and high-volume catering.">Artisanal Tamales &amp; Tortillas</div>
+        <div class="skill-node tier-1" data-desc="Deep, complex chile-broth extraction for slow-braised birria and authentic, scratch-prepared menudo.">Slow-Simmered Birria &amp; Menudo</div>
+        <div class="skill-node tier-1" data-desc="Ability to walk into any kitchen or market, assess raw ingredients in minutes, and execute a balanced, zero-waste menu under pressure.">Mystery-Basket Improvisation</div>
+        <div class="skill-node tier-2" data-desc="Layered red, green, and mole-inspired enchiladas crafted for buffet lines or plated private service.">Signature Enchiladas &amp; Salsas</div>
+        <div class="skill-node tier-1" data-desc="End-to-end management of two active service businesses—handling client acquisition, scheduling, supply chain, and quality control.">Dual-Venture Operations</div>
+        <div class="skill-node tier-2" data-desc="Detailed residential deep cleans, commercial maintenance, and post-event venue turnarounds.">Commercial &amp; Residential Sanitation</div>
+        <div class="skill-node tier-2" data-desc="Accurate portion forecasting, ingredient cross-utilization, and profitable event quoting.">Menu Costing &amp; Zero-Waste Prep</div>
+      </div>
+
+      <div class="skill-detail-box reveal" id="skillDetail">
+        <strong>Selected Mastery:</strong> Scratch-made masa, hand-pressed tortillas, and traditional steaming techniques built for both intimate dinners and high-volume catering.
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Ventures Experience -->
+  <section id="ventures">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Leadership &amp; Track Record</span>
+        <h2 class="section-title">Two Businesses. One Standard of Excellence.</h2>
+      </div>
+
+      <div class="ventures-grid">
+        <div class="glass venture-card reveal">
+          <div class="venture-role">Founder &amp; Executive Chef • Current</div>
+          <h3>Traditional Mexican Catering &amp; Culinary</h3>
+          <ul class="venture-list">
+            <li>Built a high-referral catering brand specializing in authentic tamales, birria, menudo, enchiladas, and fresh homemade tortillas.</li>
+            <li>Designed custom "mystery basket" private dining experiences that turn seasonal or client-supplied ingredients into unforgettable meals.</li>
+            <li>Managed end-to-end kitchen prep, food safety compliance, sourcing, and on-site event execution.</li>
+          </ul>
+        </div>
+
+        <div class="glass venture-card reveal">
+          <div class="venture-role">Owner &amp; Managing Director • Current</div>
+          <h3>Premier Cleaning Service Enterprise</h3>
+          <ul class="venture-list">
+            <li>Founded and scaled an independent residential and commercial cleaning business prized for precision, trust, and consistency.</li>
+            <li>Streamlined client onboarding, recurring service schedules, supply inventory, and multi-site quality assurance.</li>
+            <li>Bridged hospitality sanitation standards with everyday residential and workspace care.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="glass cta-box reveal">
+        <span class="section-tag">Let’s Work Together</span>
+        <h2>Craving Unforgettable Food or a Spotless Space?</h2>
+        <p>Whether you’re planning a catered celebration, booking a mystery-basket private dinner, or scheduling dependable cleaning services, let’s make it happen.</p>
+        <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
+          <button class="btn btn-primary" onclick="openModal('Catering Inquiry')">Book Mexican Catering</button>
+          <button class="btn btn-outline" onclick="openModal('Cleaning Service Quote')">Request Cleaning Quote</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> Stella Rose Sanchez. Crafted with Heritage, Grit &amp; Precision.
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal()" aria-label="Close">&times;</button>
+      <span class="section-tag" id="modalTag">Direct Inquiry</span>
+      <h3 style="font-size: 2rem; margin-bottom: 1rem;">Connect with Stella</h3>
+      <form id="contactForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="clientName">Your Name</label>
+          <input type="text" id="clientName" required placeholder="e.g., Elena Martinez" />
+        </div>
+        <div class="form-group">
+          <label for="serviceType">Service Needed</label>
+          <select id="serviceType">
+            <option value="Traditional Mexican Catering">Traditional Mexican Catering (Tamales, Birria, Enchiladas, Menudo)</option>
+            <option value="Mystery Basket Private Chef">Mystery-Basket Private Chef Experience</option>
+            <option value="Residential / Commercial Cleaning">Residential or Commercial Cleaning Service</option>
+            <option value="Both Catering & Post-Event Cleanup">Catering + Post-Event Venue Cleanup</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="clientEmail">Email or Phone</label>
+          <input type="text" id="clientEmail" required placeholder="you@example.com or (555) 123-4567" />
+        </div>
+        <div class="form-group">
+          <label for="clientNotes">Event Date, Guest Count, or Space Details</label>
+          <textarea id="clientNotes" rows="3" placeholder="Tell me a little about what you're planning..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+      </form>
+      <div id="formSuccess" style="display:none; text-align:center; padding: 1.5rem 0;">
+        <div style="font-size: 2.5rem; color: var(--agave-gold); margin-bottom: 0.5rem;">✦</div>
+        <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; margin-bottom: 0.5rem;">Inquiry Ready!</h4>
+        <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.25rem;">
+          Update the <code>hello@stellarosesanchez.com</code> email in the script anytime to route live inquiries directly to your inbox.
+        </p>
+        <button class="btn btn-outline" onclick="closeModal()">Back to Portfolio</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Scroll-triggered reveal animations
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Interactive Filter Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.showcase-grid .card');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Interactive Skill Cloud
+    const skillNodes = document.querySelectorAll('.skill-node');
+    const skillDetail = document.getElementById('skillDetail');
+
+    skillNodes.forEach(node => {
+      node.addEventListener('click', () => {
+        skillNodes.forEach(n => n.classList.remove('selected'));
+        node.classList.add('selected');
+        skillDetail.innerHTML = `<strong>${node.textContent}:</strong> ${node.dataset.desc}`;
+      });
+    });
+
+    // Modal Controls
+    const modal = document.getElementById('bookingModal');
+    const modalTag = document.getElementById('modalTag');
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function openModal(contextLabel) {
+      modalTag.textContent = contextLabel || 'Direct Inquiry';
+      contactForm.style.display = 'block';
+      formSuccess.style.display = 'none';
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      contactForm.style.display = 'none';
+      formSuccess.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
